@@ -324,11 +324,17 @@ async function api(action, extra={}){
     if(!j || !j.ok){ const e=new Error((j&&j.error)||'Terjadi kesalahan'); e.auth = j&&j.auth===false; throw e; }
     return j;
   }
-  const res = await fetch(apiUrl(), { method:'POST', redirect:'follow',
-    headers:{'Content-Type':'text/plain;charset=utf-8'},
-    body: JSON.stringify({ action, token: state.token, ...extra }) });
+  let res, j;
+  try{
+    res = await fetch(apiUrl(), { method:'POST', redirect:'follow', credentials:'omit',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify({ action, token: state.token, ...extra }) });
+    j = await res.json();
+  }catch(e){
+    throw new Error(navigator.onLine===false ? 'Tidak ada koneksi internet.'
+      : 'Server Google menolak (kode A). Pastikan deployment Apps Script diatur "Yang memiliki akses: Siapa saja", lalu buat Versi baru.');
+  }
   if(!res.ok) throw new Error('Gagal terhubung ('+res.status+')');
-  const j = await res.json();
   if(!j.ok){ const e=new Error(j.error||'Terjadi kesalahan'); e.auth = j.auth===false; throw e; }
   return j;
 }
