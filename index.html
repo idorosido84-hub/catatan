@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Catatan">
+<meta name="robots" content="noindex, nofollow">
+<title>Catatan Penting</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#faf8f3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1c1914}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;padding-top:env(safe-area-inset-top,0);box-sizing:border-box;background:#faf8f3}
+#splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#faf8f3;transition:opacity .3s}
+#splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 10px 30px rgba(176,138,46,.3)}
+#splash b{font-size:22px;color:#8f6c1c}
+#setup{display:none;padding:24px;max-width:420px;margin:0 auto}
+#setup input{width:100%;box-sizing:border-box;font-size:16px;padding:14px;border:1px solid #e4dccb;border-radius:14px;margin:10px 0;color:#1c1914;background:#fff}
+#setup button{width:100%;font-size:16px;font-weight:700;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,#e8cd7e,#b08a2e);color:#1c1405}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icons/icon-192.png" alt=""><b>Catatan Penting</b><span id="msg" style="color:#6b665c;font-size:14px">Membuka…</span>
+  <div id="setup"><div>Tempel link aplikasi (berakhiran <b>/exec</b>):</div>
+    <input id="url" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off">
+    <button id="ok">Simpan &amp; Buka</button></div>
+</div>
+<script>
+/* Link Web App Apps Script. Jika kosong, ditanyakan sekali saat pertama dibuka. */
+const EXEC_URL = 'https://script.google.com/macros/s/AKfycbzWbDXKcqSkuiZ9oENrcJaZ1ilP6uP0jlkOsEwy5tvKjPFPP-Wyih3agz9IAOo_gMjuvA/exec';
+{
+  const get=()=>{ try{ return EXEC_URL || localStorage.getItem('catatan_exec') || ''; }catch{ return EXEC_URL; } };
+  const open=u=>{
+    const f=document.createElement('iframe');
+    f.src=u; f.allow='clipboard-write; clipboard-read';
+    f.onload=()=>{ const s=document.getElementById('splash'); s.style.opacity=0; setTimeout(()=>s.remove(),300); };
+    document.body.appendChild(f);
+  };
+  const u=get();
+  if(u) open(u);
+  else { document.getElementById('msg').style.display='none'; document.getElementById('setup').style.display='block'; }
+  document.getElementById('ok').onclick=()=>{
+    const v=document.getElementById('url').value.trim();
+    if(!/^https:\/\/script\.google\.com\/.+\/exec/.test(v)){ alert('Link harus dari script.google.com dan berakhiran /exec'); return; }
+    try{ localStorage.setItem('catatan_exec',v); }catch{}
+    document.getElementById('setup').style.display='none'; open(v);
+  };
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
