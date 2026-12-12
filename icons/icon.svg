@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#2b2416"/><stop offset=".55" stop-color="#121110"/><stop offset="1" stop-color="#050505"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe9a6"/><stop offset=".35" stop-color="#e2bf5a"/>
+      <stop offset=".65" stop-color="#b8902f"/><stop offset="1" stop-color="#f0d27a"/>
+    </linearGradient>
+    <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8a6a1f"/><stop offset="1" stop-color="#c9a240"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity=".7"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <g transform="translate(256 256) scale(1) translate(-256 -256)">
+    <rect x="34" y="34" width="444" height="444" rx="96" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".55"/>
+    <g filter="url(#sh)">
+      <rect x="150" y="104" width="220" height="304" rx="22" fill="url(#gold)"/>
+      <rect x="150" y="104" width="40" height="304" rx="16" fill="url(#spine)"/>
+      <rect x="186" y="104" width="6" height="304" fill="#7a5c18" opacity=".55"/>
+      <path d="M318 104 h30 v78 l-15 -14 l-15 14 z" fill="#7d1d1d"/>
+      <rect x="214" y="128" width="134" height="256" rx="12" fill="none" stroke="#6e5214" stroke-width="2.5" opacity=".55"/>
+      <circle cx="281" cy="236" r="30" fill="#0c0b09"/>
+      <path d="M268 250 L294 250 L304 316 L258 316 Z" fill="#0c0b09"/>
+      <circle cx="281" cy="236" r="30" fill="none" stroke="#fff3c4" stroke-width="2" opacity=".35"/>
+    </g>
+  </g>
+</svg>
